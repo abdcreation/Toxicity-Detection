@@ -50,6 +50,8 @@ This repository presents a **novel dual-encoder Fourier-KAN fusion architecture*
 
 ### 4-Way Benchmark Comparison (12 Tox21 Assays)
 
+![4-Way Benchmark Comparison](results/4way_comparison/tox21_4way_comparison_bars.png)
+
 | Model | Mean AUC ↑ | Std Dev | Assays Won |
 |-------|-----------|---------|-----------|
 | 🥇 **Ours (Fourier-KAN Fusion)** | **0.8529** | 0.0468 | **10/12** |
@@ -66,36 +68,31 @@ This repository presents a **novel dual-encoder Fourier-KAN fusion architecture*
 | **Accuracy** | **0.912** | 0.893 | +1.9% |
 | **Balanced Acc** | **0.871** | 0.842 | +2.9% |
 
+![MLP vs KAN Radar Chart](results/mlp_vs_kan/mlp_vs_kan_radar.png)
+
 > Our method **beats all three benchmarks on 6/12 assays**, with particular strength on nuclear receptor (NR) assays.
 
 ---
 
 ## 🏗️ Architecture
 
-```
-Input: 1,644 Molecular Fingerprint Features
-       ┌─────────────────────────────────────────┐
-       │                                         │
-  [Dense: 801]                           [Sparse: 843]
-  Molecular descriptors              Binary fingerprints
-       │                                         │
-  DenseEncoder                          SparseEncoder
-  (801 → 256)                          (843 → 256)
-  MinMaxScaler                          log1p transform
-  BatchNorm + Dropout(0.3)              BatchNorm + Dropout(0.3)
-       │                                         │
-       └──────────── Concatenate (512) ──────────┘
-                           │
-                    ┌──────▼──────┐
-                    │  KAN Fusion │  ← Learnable Basis Functions
-                    │  (512→512)  │
-                    └──────┬──────┘
-                           │
-                   MLP Head (512→128→1)
-                           │
-                        Sigmoid
-                           │
-                   P(Toxic | Fingerprint)
+```mermaid
+graph TD
+    subgraph InputFeatures[Input: 1,644 Molecular Fingerprint Features]
+        Dense["Dense: 801<br/>Molecular descriptors"]
+        Sparse["Sparse: 843<br/>Binary fingerprints"]
+    end
+
+    Dense --> DenseEnc["DenseEncoder (801 → 256)<br/>MinMaxScaler<br/>BatchNorm + Dropout(0.3)"]
+    Sparse --> SparseEnc["SparseEncoder (843 → 256)<br/>log1p transform<br/>BatchNorm + Dropout(0.3)"]
+
+    DenseEnc --> Concat{"Concatenate (512)"}
+    SparseEnc --> Concat
+
+    Concat --> KAN["KAN Fusion (512→512)<br/><i>Learnable Basis Functions</i>"]
+    KAN --> MLP["MLP Head (512→128→1)"]
+    MLP --> Sigmoid["Sigmoid"]
+    Sigmoid --> Output(["P(Toxic | Fingerprint)"])
 ```
 
 ### KAN Basis Function Variants
@@ -264,19 +261,23 @@ The **Tox21 (Toxicology in the 21st Century)** challenge provides curated chemic
 
 ### Feature Engineering
 
-```
-Molecular Fingerprints (1,644 features)
-│
-├── Dense Features (cols 1–801): Molecular Descriptors
-│   ├── Atom counts (C, N, O, F, Cl, Br, S, P, ...)
-│   ├── Bond types (single, double, triple, aromatic)
-│   ├── Topological descriptors (ring counts, branching)
-│   └── Physicochemical properties (MW, LogP, TPSA, ...)
-│
-└── Sparse Features (cols 802–1644): Binary Fingerprints
-    ├── Structural substructure presence {0, 1}
-    ├── SMOTE may create values ∉ {0,1} (handled by log1p)
-    └── Predominantly zero (>80% zeros per sample)
+```mermaid
+graph LR
+    Root["Molecular Fingerprints (1,644 features)"]
+    Dense["Dense Features (cols 1–801):<br/>Molecular Descriptors"]
+    Sparse["Sparse Features (cols 802–1644):<br/>Binary Fingerprints"]
+
+    Root --> Dense
+    Root --> Sparse
+
+    Dense --> D1["Atom counts<br/>(C, N, O, F, Cl, Br, S, P, ...)"]
+    Dense --> D2["Bond types<br/>(single, double, triple, aromatic)"]
+    Dense --> D3["Topological descriptors<br/>(ring counts, branching)"]
+    Dense --> D4["Physicochemical properties<br/>(MW, LogP, TPSA, ...)"]
+
+    Sparse --> S1["Structural substructure presence {0, 1}"]
+    Sparse --> S2["SMOTE may create values ∉ {0,1}<br/>(handled by log1p)"]
+    Sparse --> S3["Predominantly zero<br/>(>80% zeros per sample)"]
 ```
 
 ---

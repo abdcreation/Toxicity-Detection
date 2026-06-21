@@ -54,24 +54,29 @@ where φ is a learnable function (parameterized by a small neural network)
 
 ### Architecture Overview
 
-```
-Input Layer [1644 features]
-    ↓
-Dense Layer [1644 → 64]
-    ↓
-LearnableActivation₁ (KAN component)
-    ↓
-BatchNorm + Dropout(0.3)
-    ↓
-Dense Layer [64 → 32]
-    ↓
-LearnableActivation₂ (KAN component)
-    ↓
-BatchNorm + Dropout(0.3)
-    ↓
-Output Layer [32 → 1]
-    ↓
-Sigmoid (for probability)
+```mermaid
+graph TD
+    Input["Input Layer<br/>[1644 features]"]
+    Dense1["Dense Layer<br/>[1644 → 64]"]
+    KAN1["LearnableActivation₁<br/>(KAN component)"]
+    BN1["BatchNorm + Dropout(0.3)"]
+    Dense2["Dense Layer<br/>[64 → 32]"]
+    KAN2["LearnableActivation₂<br/>(KAN component)"]
+    BN2["BatchNorm + Dropout(0.3)"]
+    Output["Output Layer<br/>[32 → 1]"]
+    Sigmoid(["Sigmoid<br/>(for probability)"])
+
+    Input --> Dense1
+    Dense1 --> KAN1
+    KAN1 --> BN1
+    BN1 --> Dense2
+    Dense2 --> KAN2
+    KAN2 --> BN2
+    BN2 --> Output
+    Output --> Sigmoid
+
+    style KAN1 fill:#bfb,stroke:#333,stroke-width:2px
+    style KAN2 fill:#bfb,stroke:#333,stroke-width:2px
 ```
 
 ### LearnableActivation Class
