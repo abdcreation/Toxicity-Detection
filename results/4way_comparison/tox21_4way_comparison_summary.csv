@@ -1,0 +1,5 @@
+Method,Mean AUC,Std Dev,Min AUC,Max AUC
+KAN-Fusion (Proposed),0.8529,0.0468,0.793,0.942
+AMAZIZ (Tox21 Winner),0.8382,0.0491,0.77,0.95
+FourierKAN (Baseline),0.8468,0.046,0.795,0.946
+DeepTox (2016),0.8472,0.0424,0.8,0.927

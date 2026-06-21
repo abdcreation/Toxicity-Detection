@@ -1,0 +1,19 @@
+Start
+  |
+Imports & Reproducibility (Cell 2)
+  |
+Config (Cell 3) - ASSAY, DATA_ROOT, Colab auto-mount
+  |
+Data Loading (Cell 4) - read CSV, sanitize negative fingerprints, split dense/sparse
+  |
+Model definitions (Cell 5) - DenseEncoder, SparseEncoder, FourierKANFusion, DeepADR_KAN
+  |
+Training utilities (Cell 6) - train_one_fold, compute_metrics, scheduler
+  |
+Cross-validation (Cell 7) - 5-fold stratified, per-fold scaling
+  |
+Metrics summary & CSV export (Cell 8)
+  |
+Comparison & plotting (Cell 10) - uses `tox21_benchmarks.csv` for winners
+  |
+Export Figures & CSV -> End

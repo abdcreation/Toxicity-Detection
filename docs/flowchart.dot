@@ -1,0 +1,36 @@
+digraph KAN_Tox21_Flow {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontsize=10, fontname="Helvetica"];
+
+  Start [label="Start\nOpen `toxicity_kan_sparse_cv.ipynb`", shape=oval];
+  Imports [label="Cell 2: Imports & Reproducibility\n(torch, sklearn, pandas, seed=42)"];
+  Config [label="Cell 3: Config\nASSAY, DATA_ROOT, IN_COLAB auto-mount\n(S_{{ASSAY}}_tr.csv) "];
+  DataLoad [label="Cell 4: Data Loading\nRead CSVs, clean negatives, split dense/sparse\n(801 split), test data preproc"];
+  ModelDef [label="Cell 5: Model Definitions\nDenseEncoder, SparseEncoder, FourierKANFusion, DeepADR_KAN"];
+  TrainUtils [label="Cell 6: Training Utilities\ntrain_one_fold, compute_metrics, scheduler, early stopping"];
+  CVLoop [label="Cell 7: 5-fold CV\nStratifiedKFold, per-fold scaling, fold training & metrics"];
+  MetricsExport [label="Cell 8: Metrics summary & CSV export\nkan_cv_results.csv, predictions.csv, summary.csv"];
+  BenchmarkLoader [label="Cell 9: Optional Benchmarks\nRead `tox21_benchmarks.csv` (DeepTox 0.927) - optional" , shape=note];
+  ComparisonPlot [label="Cell 10: Comparison Plotting\nGrouped bar + per-fold lines\nInclude winner references from CSV"];
+  End [label="Finish\nExport figures (PNG) and CSVs", shape=oval];
+
+  /* Flow */
+  Start -> Imports -> Config -> DataLoad -> ModelDef -> TrainUtils -> CVLoop -> MetricsExport -> ComparisonPlot -> End;
+
+  /* Optional branch for Colab */
+  Config -> BenchmarkLoader [style=dashed];
+
+  /* Notes / clusters */
+  subgraph cluster_data {
+    label="Data Preparation";
+    style=dashed;
+    DataLoad;
+    BenchmarkLoader;
+  }
+
+  subgraph cluster_model {
+    label="Model & Training"; style=dashed;
+    ModelDef; TrainUtils; CVLoop;
+  }
+
+}

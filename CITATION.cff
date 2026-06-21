@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Dual-Encoder Fourier-KAN Fusion for Sparse Chemical Toxicity Prediction"
+abstract: >
+  A novel dual-encoder Kolmogorov-Arnold Network (KAN) architecture with learnable
+  Fourier basis functions for binary toxicity classification on the Tox21 NR-AhR
+  benchmark. The method systematically replaces fixed-activation layers with
+  data-adaptive Fourier-KAN layers, preserving modality-specific preprocessing for
+  dense molecular descriptors and sparse fingerprint bits. Achieves mean AUC of
+  0.8529 across 12 Tox21 assays, outperforming DeepTox (0.8472) and AMAZIZ (0.8382).
+authors:
+  - alias: abdcreation
+    affiliation: "B.Tech 2026"
+repository-code: "https://github.com/abdcreation/Toxicity-Detection"
+url: "https://github.com/abdcreation/Toxicity-Detection"
+license: MIT
+version: "1.0.0"
+date-released: "2026-06-01"
+keywords:
+  - toxicity-prediction
+  - kolmogorov-arnold-networks
+  - KAN
+  - fourier-kan
+  - sparse-data
+  - molecular-fingerprints
+  - tox21
+  - cheminformatics
+  - deep-learning
+  - pytorch
+references:
+  - type: article
+    title: "KAN: Kolmogorov-Arnold Networks"
+    authors:
+      - family-names: Liu
+        given-names: Ziming
+      - family-names: Wang
+        given-names: Yixuan
+    journal: "arXiv preprint"
+    year: 2024
+    url: "https://arxiv.org/abs/2404.19756"
+  - type: article
+    title: "DeepTox: Toxicity Prediction using Deep Learning"
+    authors:
+      - family-names: Mayr
+        given-names: Andreas
+      - family-names: Klambauer
+        given-names: Günter
+    journal: "Frontiers in Environmental Science"
+    volume: 3
+    pages: 80
+    year: 2016

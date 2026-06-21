@@ -1,0 +1,70 @@
+# .gitignore for Toxicity-Detection
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+.venv-1/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data files (large — host separately or use Git LFS)
+data/*.csv
+# Uncomment below to also ignore generated results:
+# results/
+
+# Model checkpoints (large)
+*.pt
+*.pth
+*.ckpt
+*.pkl
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+
+# LaTeX build artifacts
+latestupdate/paper/*.aux
+latestupdate/paper/*.log
+latestupdate/paper/*.out
+latestupdate/paper/*.synctex.gz
+latestupdate/paper/*.fls
+latestupdate/paper/*.fdb_latexmk
+latestupdate/paper/_minted-*/
+
+# Compiled documentation
+docs/_build/
+
+# Excel temp files
+~$*.xlsx
+~$*.xls
